@@ -1,0 +1,23 @@
+# Top-level configuration, stop searching upward
+root = true
+
+# General rules for all files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Python files use 4 spaces indentation
+[*.py]
+indent_size = 4
+
+# Markdown files preserve trailing spaces (for explicit line breaks)
+[*.md]
+trim_trailing_whitespace = false
+
+# JSON files in specific directories use tab indentation
+[package.json]
+indent_style = tab
