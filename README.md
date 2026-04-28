@@ -518,6 +518,12 @@ A: Yes, `torch.jit.trace` traces one forward pass and generates a computation gr
 > sudo apt install libsdl2-2.0-0 libsdl-image1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev
 > ```
 
+### Q: TensorBoard fails with `ModuleNotFoundError: No module named 'pkg_resources'`?
+A: This happens when `setuptools` is too new (>= 69.0) and removed the `pkg_resources` module, which TensorBoard still uses. Fix it by downgrading `setuptools`:
+```bash
+pip install setuptools==68.0.0
+```
+
 ## Acknowledgments
 
 This project references classic DQN implementations and adapts them for the Snake game task. It is suitable as an introductory project for reinforcement learning and an experimentation platform.
